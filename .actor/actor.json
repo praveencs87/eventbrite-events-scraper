@@ -1,0 +1,41 @@
+{
+  "actorSpecification": 1,
+  "name": "eventbrite-events-scraper",
+  "title": "Eventbrite Events Scraper",
+  "description": "Extract upcoming events, dates, organizers, and locations from Eventbrite. Playwright crawler with proxy rotation.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "minMemoryMbytes": 1024,
+  "maxMemoryMbytes": 1024,
+  "pricingModel": "PAY_PER_EVENT",
+  "pricingEvents": [
+    {
+      "eventName": "apify-actor-start",
+      "pricePerEvent": 0.25,
+      "description": "Base fee for starting the crawler (Playwright overhead)"
+    },
+    {
+      "eventName": "item-extracted",
+      "pricePerEvent": 0.005,
+      "description": "Charged per Eventbrite event extracted ($5.00 per 1k items)"
+    }
+  ],
+  "isPublic": true,
+  "seoTitle": "Eventbrite Scraper | Extract Events & Organizers",
+  "seoDescription": "Scrape upcoming events, workshops, networking sessions, dates, and organizers from Eventbrite. Perfect for B2B sales and lead generation.",
+  "categories": [
+    "LEAD_GENERATION",
+    "BUSINESS",
+    "PLACES"
+  ],
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 1800,
+    "memoryMbytes": 1024
+  },
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json"
+}

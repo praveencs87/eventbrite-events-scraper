@@ -1,0 +1,38 @@
+{
+    "title": "Eventbrite Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "location": {
+            "title": "Location (City)",
+            "type": "string",
+            "description": "The city to search for events (e.g., 'san-francisco', 'london', 'new-york').",
+            "editor": "textfield",
+            "prefill": "san-francisco"
+        },
+        "keyword": {
+            "title": "Keyword",
+            "type": "string",
+            "description": "The type of event to search for (e.g., 'tech', 'music', 'business').",
+            "editor": "textfield",
+            "prefill": "tech"
+        },
+        "maxItems": {
+            "title": "Maximum Items",
+            "type": "integer",
+            "description": "Maximum number of Eventbrite events to extract.",
+            "default": 100,
+            "minimum": 1
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Select proxies to be used by the scraper.",
+            "prefill": {
+                "useApifyProxy": true
+            },
+            "editor": "proxy"
+        }
+    },
+    "required": ["location", "keyword"]
+}
