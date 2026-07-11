@@ -3,19 +3,14 @@
     "type": "object",
     "schemaVersion": 1,
     "properties": {
-        "location": {
-            "title": "Location (City)",
-            "type": "string",
-            "description": "The city to search for events (e.g., 'san-francisco', 'london', 'new-york').",
-            "editor": "textfield",
-            "prefill": "san-francisco"
-        },
-        "keyword": {
-            "title": "Keyword",
-            "type": "string",
-            "description": "The type of event to search for (e.g., 'tech', 'music', 'business').",
-            "editor": "textfield",
-            "prefill": "tech"
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "List of Eventbrite search or category URLs to scrape.",
+            "editor": "requestListSources",
+            "prefill": [
+                { "url": "https://www.eventbrite.com/d/ca--san-francisco/tech/" }
+            ]
         },
         "maxItems": {
             "title": "Maximum Items",
@@ -34,5 +29,5 @@
             "editor": "proxy"
         }
     },
-    "required": ["location", "keyword"]
+    "required": ["startUrls"]
 }

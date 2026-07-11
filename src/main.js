@@ -7,8 +7,7 @@ await Actor.init();
 try {
     const input = await Actor.getInput();
     const { 
-        location = 'san-francisco',
-        keyword = 'tech',
+        startUrls = [],
         maxItems = 100,
         proxyConfiguration 
     } = input || {};
@@ -17,7 +16,7 @@ try {
         ? await Actor.createProxyConfiguration(proxyConfiguration)
         : await Actor.createProxyConfiguration({ useApifyProxy: true });
 
-    log.info(`Scraping Eventbrite for "${keyword}" events in ${location}`);
+    log.info(`Scraping Eventbrite events...`);
     await Actor.charge({ eventName: 'apify-actor-start', count: 1 });
 
     let extractedCount = 0;
@@ -114,11 +113,14 @@ try {
         }
     });
 
-    const formatLoc = encodeURIComponent(location.toLowerCase());
-    const formatKeyword = encodeURIComponent(keyword.toLowerCase());
-    const startUrl = `https://www.eventbrite.com/d/${formatLoc}/${formatKeyword}/`;
-
-    await crawler.addRequests([{ url: startUrl, label: 'SEARCH' }]);
+    if (startUrls && startUrls.length > 0) {
+        for (const req of startUrls) {
+            await crawler.addRequests([{ url: typeof req === 'string' ? req : req.url, label: 'SEARCH' }]);
+        }
+    } else {
+        log.warning('No startUrls provided. Using default.');
+        await crawler.addRequests([{ url: 'https://www.eventbrite.com/d/ca--san-francisco/tech/', label: 'SEARCH' }]);
+    }
 
     armKillSwitch(crawler);
     await crawler.run();
